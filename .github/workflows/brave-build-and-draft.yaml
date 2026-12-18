@@ -22,6 +22,7 @@ jobs:
         uses: juliangruber/read-file-action@v1
         with:
           path: ./brave-version.txt
+          trim: true
       -
         name: Set env var with brave-version
         id: set-browser-version
@@ -32,6 +33,7 @@ jobs:
         uses: juliangruber/read-file-action@v1
         with:
           path: ./ytdlp-version.txt
+          trim: true
       -
         name: Set env var with yt-dlp-version
         id: set-yt-dlp-version
@@ -85,6 +87,7 @@ jobs:
         uses: juliangruber/read-file-action@v1
         with:
           path: ./brave-version.txt
+          trim: true
       -
         name: Set env var with brave-version
         id: set-browser-version
@@ -95,6 +98,7 @@ jobs:
         uses: juliangruber/read-file-action@v1
         with:
           path: ./ytdlp-version.txt
+          trim: true
       -
         name: Set env var with yt-dlp-version
         id: set-yt-dlp-version
