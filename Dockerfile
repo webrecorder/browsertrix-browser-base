@@ -20,7 +20,9 @@ RUN apt-get update -y && apt-get install --no-install-recommends -qqy software-p
       fonts-liberation fonts-noto-cjk fonts-noto-color-emoji fonts-roboto fonts-stix fonts-thai-tlwg fonts-sil-padauk fonts-ubuntu fonts-unfonts-core fonts-wqy-zenhei \
       msttcorefonts libu2f-udev libvulkan1 openssh-client sshpass autossh \
       # Needed for yt-dlp to get the best media
-      ffmpeg
+      ffmpeg \
+    && apt-get purge -y --auto-remove \
+    && rm -rf /var/lib/apt/lists/*
 
 # Yarn: https://classic.yarnpkg.com/en/docs/install#debian-stable
 # Node.js: replicates the repo setup from https://deb.nodesource.com/setup_24.x
