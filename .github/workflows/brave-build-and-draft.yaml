@@ -27,11 +27,11 @@ jobs:
         id: set-browser-version
         run: echo "BRAVE_VERSION=${{ steps.package.outputs.content }}" >> $GITHUB_ENV
       -
-        name: Read yt-dlp-version.txt
+        name: Read ytdlp-version.txt
         id: read-yt-dlp-version
         uses: juliangruber/read-file-action@v1
         with:
-          path: ./yt-dlp-version.txt
+          path: ./ytdlp-version.txt
       -
         name: Set env var with yt-dlp-version
         id: set-yt-dlp-version
@@ -90,11 +90,11 @@ jobs:
         id: set-browser-version
         run: echo "BRAVE_VERSION=${{ steps.package.outputs.content }}" >> $GITHUB_ENV
       -
-        name: Read yt-dlp-version.txt
+        name: Read ytdlp-version.txt
         id: read-yt-dlp-version
         uses: juliangruber/read-file-action@v1
         with:
-          path: ./yt-dlp-version.txt
+          path: ./ytdlp-version.txt
       -
         name: Set env var with yt-dlp-version
         id: set-yt-dlp-version

@@ -1,4 +1,4 @@
-name: Update yt-dlp-version.txt
+name: Update ytdlp-version.txt
 
 on:
   schedule:
