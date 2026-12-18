@@ -22,6 +22,7 @@ jobs:
         uses: juliangruber/read-file-action@v1
         with:
           path: ./chrome-version.txt
+          trim: true
       -
         name: Set env var with chrome-version
         id: set-browser-version
@@ -72,6 +73,7 @@ jobs:
         uses: juliangruber/read-file-action@v1
         with:
           path: ./chrome-version.txt
+          trim: true
       -
         name: Set env var with chrome-version
         id: set-browser-version
