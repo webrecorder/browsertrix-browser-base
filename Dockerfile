@@ -4,6 +4,7 @@ ARG BROWSER_NAME="brave-origin"
 ENV BROWSER_NAME=$BROWSER_NAME
 ARG BROWSER_VERSION="latest"
 ENV BROWSER_VERSION=$BROWSER_VERSION
+ARG YTDLP_VERSION
 ARG TARGETARCH
 
 # Accept Microsoft EULA agreement for ttf-mscorefonts-installer
@@ -65,5 +66,14 @@ RUN echo "installing Brave from $TARGETPLATFORM" \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 RUN ln -s /usr/bin/$BROWSER_NAME /usr/bin/chromium-browser
+
+ADD ./install-ytdlp.sh /tmp/install-ytdlp.sh
+RUN /tmp/install-ytdlp.sh "$TARGETARCH" "$YTDLP_VERSION"
+
+# Needed for yt-dlp to get the best media
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg \
+    && apt-get purge -y --auto-remove \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN /usr/bin/$BROWSER_NAME --version
