@@ -4,6 +4,7 @@ ARG BROWSER_NAME="brave-origin"
 ENV BROWSER_NAME=$BROWSER_NAME
 ARG BROWSER_VERSION="latest"
 ENV BROWSER_VERSION=$BROWSER_VERSION
+ARG YTDLP_VERSION
 ARG TARGETARCH
 
 # Accept Microsoft EULA agreement for ttf-mscorefonts-installer
@@ -17,7 +18,11 @@ RUN apt-get update -y && apt-get install --no-install-recommends -qqy software-p
       libxtst6 xdg-utils libc-bin hicolor-icon-theme python3-pip python3-dev python3-venv \
       fonts-arphic-ukai fonts-arphic-uming fonts-freefont-ttf fonts-gfs-neohellenic fonts-indic fonts-ipafont-mincho fonts-ipafont-gothic fonts-kacst \
       fonts-liberation fonts-noto-cjk fonts-noto-color-emoji fonts-roboto fonts-stix fonts-thai-tlwg fonts-sil-padauk fonts-ubuntu fonts-unfonts-core fonts-wqy-zenhei \
-      msttcorefonts libu2f-udev libvulkan1 openssh-client sshpass autossh
+      msttcorefonts libu2f-udev libvulkan1 openssh-client sshpass autossh \
+      # Needed for yt-dlp to get the best media
+      ffmpeg \
+    && apt-get purge -y --auto-remove \
+    && rm -rf /var/lib/apt/lists/*
 
 # Yarn: https://classic.yarnpkg.com/en/docs/install#debian-stable
 # Node.js: replicates the repo setup from https://deb.nodesource.com/setup_24.x
@@ -65,5 +70,8 @@ RUN echo "installing Brave from $TARGETPLATFORM" \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 RUN ln -s /usr/bin/$BROWSER_NAME /usr/bin/chromium-browser
+
+ADD ./install-ytdlp.sh /tmp/install-ytdlp.sh
+RUN /tmp/install-ytdlp.sh "$TARGETARCH" "$YTDLP_VERSION"
 
 RUN /usr/bin/$BROWSER_NAME --version
