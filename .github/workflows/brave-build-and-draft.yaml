@@ -27,6 +27,16 @@ jobs:
         id: set-browser-version
         run: echo "BRAVE_VERSION=${{ steps.package.outputs.content }}" >> $GITHUB_ENV
       -
+        name: Read yt-dlp-version.txt
+        id: read-yt-dlp-version
+        uses: juliangruber/read-file-action@v1
+        with:
+          path: ./yt-dlp-version.txt
+      -
+        name: Set env var with yt-dlp-version
+        id: set-yt-dlp-version
+        run: echo "YTDLP_VERSION=${{ steps.read-yt-dlp-version.outputs.content }}" >> $GITHUB_ENV
+      -
         name: Set up QEMU
         uses: docker/setup-qemu-action@v2
       -
@@ -49,6 +59,7 @@ jobs:
           build-args: |
             BROWSER_NAME=brave-origin
             BROWSER_VERSION=${{ env.BRAVE_VERSION }}
+            YTDLP_VERSION=${{ env.YTDLP_VERSION }}
           tags: webrecorder/browsertrix-browser-base:brave-test
           secrets: |
             "gh_token=${{ secrets.GITHUB_TOKEN }}"
@@ -79,6 +90,16 @@ jobs:
         id: set-browser-version
         run: echo "BRAVE_VERSION=${{ steps.package.outputs.content }}" >> $GITHUB_ENV
       -
+        name: Read yt-dlp-version.txt
+        id: read-yt-dlp-version
+        uses: juliangruber/read-file-action@v1
+        with:
+          path: ./yt-dlp-version.txt
+      -
+        name: Set env var with yt-dlp-version
+        id: set-yt-dlp-version
+        run: echo "YTDLP_VERSION=${{ steps.read-yt-dlp-version.outputs.content }}" >> $GITHUB_ENV
+      -
         name: Create draft release on GitHub
         uses: ncipollo/release-action@v1
         with:
@@ -86,5 +107,5 @@ jobs:
           skipIfReleaseExists: true
           allowUpdates: true
           tag: brave-${{ env.BRAVE_VERSION }}
-          body: "This release publishes the image: `webrecorder/browsertrix-browser-base:brave-${{ env.BRAVE_VERSION }}`\n\nThe image is hosted [on DockerHub](https://hub.docker.com/r/webrecorder/browsertrix-browser-base/tags?name=brave-${{ env.BRAVE_VERSION }})"
+          body: "This release publishes the image: `webrecorder/browsertrix-browser-base:brave-${{ env.BRAVE_VERSION }}`\n\nIt includes yt-dlp ${{ env.YTDLP_VERSION }}\n\nThe image is hosted [on DockerHub](https://hub.docker.com/r/webrecorder/browsertrix-browser-base/tags?name=brave-${{ env.BRAVE_VERSION }})"
  
